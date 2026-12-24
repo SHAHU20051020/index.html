@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form id="myForm">
+
+        Student Name:
+        <input type="text" id="name" required>
+        <br><br>
+
+        Email:
+        <input type="email" id="email" required>
+        <br><br>
+
+        Password:
+        <input type="password" id="password" required>
+        <br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        Date of Birth:
+        <input type="date" id="dob" required>
+        <br><br>
+
+        Mobile Number:
+        <input type="tel" id="mobile" required>
+        <br><br>
+
+        Course:
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>Civil</option>
+            <option>Mech</option>
+            <option>ENTC</option>
+        </select>
+        <br><br>
+
+        Address:
+        <textarea id="address" required></textarea>
+        <br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        document.getElementById("myForm").onsubmit = function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let dob = document.getElementById("dob").value;
+            let mobile = document.getElementById("mobile").value;
+            let course = document.getElementById("course").value;
+            let address = document.getElementById("address").value;
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            ).value;
+
+            document.getElementById("result").innerHTML =
+                "Registration Successful!<br><br>" +
+                "Name: " + name + "<br>" +
+                "Email: " + email + "<br>" +
+                "Gender: " + gender + "<br>" +
+                "DOB: " + dob + "<br>" +
+                "Mobile: " + mobile + "<br>" +
+                "Course: " + course + "<br>" +
+                "Address: " + address;
+
+        };
+    </script>
+
+</body>
+</html>
